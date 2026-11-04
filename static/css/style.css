@@ -103,7 +103,7 @@ h3 { font-family: var(--disp); font-weight: 700; font-size: 1.2rem; margin-botto
 .uzky { max-width: 46rem; } .jeden .perex { margin-inline: auto; }
 .kontakt { background: var(--ink); color: #f3f0e8; }
 .kontakt .perex { color: #d3d8dc; margin-bottom: 1.6rem; }
-.kont-radek { font-family: var(--mono); font-size: .95rem; margin-top: .8rem; } .kont-radek span { display: block; font-weight: 500; color: var(--zl); }
+.kont-radek { font-family: var(--txt); font-size: 1.05rem; margin-top: .8rem; } .kont-radek span { display: block; font-weight: 500; color: var(--zl); }
 .form-box { background: #f3f0e8; color: var(--ink); padding: clamp(1.2rem, 3vw, 2rem); border-top: 6px solid var(--zl); }
 .formular label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 1rem; }
 .formular input, .formular textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem .8rem; background: #fff; border: 1.5px solid var(--ink); border-radius: 2px; }
