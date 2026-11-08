@@ -58,7 +58,7 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 
 /* shell */
 .shell { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
-.top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; padding-top: calc(.55rem + env(safe-area-inset-top, 0px)); background: rgba(245,242,237,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; padding-top: calc(.55rem + env(safe-area-inset-top, 0px)); background: rgba(236,238,240,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top-logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; margin-right: auto; }
 .top-logo img { height: 34px; }
 .top-logo span { display: none; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
@@ -311,3 +311,4 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .cen-row { display: grid; grid-template-columns: 1fr 10rem; gap: .6rem; }
 @media (max-width: 34rem) { .cen-row { grid-template-columns: 1fr; } }
 .adm-logo { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--serif); font-weight: 700; font-size: 1.2rem; letter-spacing: -.01em; color: var(--ink); }
+.top-logo .adm-logo { display: inline-flex; font-size: 1.1rem; letter-spacing: -.01em; text-transform: none; color: var(--ink); }
