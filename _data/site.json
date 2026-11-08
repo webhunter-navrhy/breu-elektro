@@ -2,7 +2,6 @@
   "slug": "breu-elektro",
   "nazev": "Zdeněk Breu – elektro, zabezpečení, revize",
   "url": "https://webhunter-navrhy.github.io/breu-elektro/",
-  "base": "/breu-elektro/",
   "lang": "cs",
   "popis": "Elektroinstalace, zabezpečovací systémy Jablotron a Ajax, kamerové systémy a revize elektro. Zdeněk Breu, Modlany.",
   "navrh": true,
@@ -25,8 +24,8 @@
   "sameas": [],
   "cenove_rozpeti": "",
   "formular": {
-    "endpoint": "",
-    "demo": true,
+    "endpoint": "https://webhunter-admin.webhunter.workers.dev/api/breu-elektro/form",
+    "demo": false,
     "predmet": "Poptávka z webu – Zdeněk Breu"
   },
   "nav": [

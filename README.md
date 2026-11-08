@@ -1,18 +1,18 @@
-# Startér webu WebHunter
+# Zdeněk Breu – elektro, zabezpečení, revize
 
-Neutrální základ bez designu. Design (koncept, typografie, barvy, layout) vymýšlíš pro konkrétního klienta v `src/` a `static/css/`.
+    python3 build.py            # _data/*.json + src/*.html + img/ + static/ + admin/  ->  dist/
+    python3 build.py --serve    # + server na http://localhost:8765/
+    ./deploy.sh [--bez-qa]      # push main -> GitHub Action (Pages build_type=workflow), čeká na version.json, qa.py
 
-    python3 build.py            # _data/*.json + src/*.html + img/ + static/  ->  dist/
-    python3 build.py --serve    # + server na http://localhost:8765/<base>
-    ./deploy.sh [--dry|--bez-qa] # push (main = zdroje, gh-pages = dist), čekání na Pages, HTTP 200, qa.py
+Cesty jsou relativní (žádné /breu-elektro/), stejný build tedy funguje na webhunter-navrhy.github.io/breu-elektro/
+i na zdenekelektro.cz. Výjimka: 404.html má absolutní `site.url`.
 
-Struktura: `_data/site.json` (firma, kontakt, base/url, `navrh`, formulář), `_data/*.json` (obsah, v šabloně `data.<soubor>`),
-`src/*.html` (Jinja2; `_base.html`, `_formular.html`; stránka `kontakt.html` -> `/kontakt/`), `img/` (zdrojové fotky), `static/` (css, js, fonty).
+Obsah: `_data/texty.json` (úvod, pruh značek, zóny, revizní zpráva, kontakt, SEO), `sluzby.json`, `realizace.json`
+(fotky – sekce + položka menu se ukážou až s první fotkou), `cenik.json` (totéž s první položkou), `site.json` (kontakty, logo, formulář).
 
-Co build dělá sám: WebP + srcset 640/1280/1920 (`{{ img('foto.jpg', 'alt', sizes='...') }}`, alt je povinný, `alt=''` u dekoru),
-první `img()` na stránce eager, ostatní lazy, `?v=<hash>` u CSS/JS (`{{ asset('css/style.css') }}`), `noindex` + `Disallow` pro `site.navrh=true`
-(před ostrým spuštěním `navrh: false`, `base: "/"`, `url`, `domena`), JSON-LD z site.json, og:image 1200x630 z `site.og_image`,
-sitemap.xml, robots.txt, 404.html, `.nojekyll`. Formulář: `site.formular.demo=true` nic neodesílá; ostrý režim potřebuje `endpoint`.
+Administrace: `/admin/` (backend webhunter-admin, id `breu-elektro`, heslo zpočátku `admin`). Ukládá `_data/*.json`
+a `img/uploads/…` jedním commitem, Action web přegeneruje (~1 min). Formulář posílá JSON na
+`webhunter-admin…/api/breu-elektro/form` -> e-mail zbreu@centrum.cz + uložení do „Poptávky z webu“.
 
-Pravidla: logo klienta vlevo v hlavičce (`site.logo` = soubor v `static/`), fonty self-host a test háčků, žádná vymyšlená čísla.
-`img/placeholder.jpg` je jen zástupná fotka, nahraď ji.
+Doména zdenekelektro.cz: `~/wh-navrhy-ops/tools/hlidac_domen.py` (launchd na M1) čeká, až DNS na WEDOS míří na GitHub,
+pak přepne site.json (url, domena, navrh=false), nastaví Pages cname a https. Ručně: `hlidac_domen.py prepni breu-elektro`.

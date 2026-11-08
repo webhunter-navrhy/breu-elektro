@@ -24,9 +24,10 @@
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <header class="hlavicka">
   <div class="wrap">
-    <a href="{{ url('') }}" class="logo">{% if site.logo %}<img src="{{ base }}{{ site.logo }}" alt="{{ site.nazev }}" height="40">{% else %}{{ site.nazev_kratky or site.nazev }}{% endif %}</a>
+    <a href="{{ url('') }}" class="logo{% if site.logo %} ma-logo{% endif %}">{% if site.logo %}<img src="{{ prefix }}{{ site.logo }}" alt="{{ site.nazev }}" height="40">{% else %}{{ site.nazev_kratky or site.nazev }}{% endif %}</a>
     <nav aria-label="Hlavní">
-      {% for n in site.nav %}<a href="{{ n.href if n.href.startswith('#') or n.href.startswith('http') else url(n.href) }}">{{ n.text }}</a> {% endfor %}
+      {% set navx = [] %}{% for n in site.nav %}{% if n.href == '#kontakt' %}{% if data.realizace.fotky|selectattr('src')|list %}{% set _ = navx.append({'text': 'Realizace', 'href': '#realizace'}) %}{% endif %}{% if data.cenik.polozky|selectattr('nazev')|list %}{% set _ = navx.append({'text': 'Ceník', 'href': '#cenik'}) %}{% endif %}{% endif %}{% set _ = navx.append(n) %}{% endfor %}
+      {% for n in navx %}<a href="{{ (url('') if stranka != 'index' else '') ~ n.href if n.href.startswith('#') else (n.href if n.href.startswith('http') else url(n.href)) }}">{{ n.text }}</a> {% endfor %}
     </nav>
   </div>
 </header>

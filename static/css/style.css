@@ -150,3 +150,20 @@ h3 { font-family: var(--disp); font-weight: 700; font-size: 1.2rem; margin-botto
 .kontakt .kont-radek, .kontakt .kont-radek span { color: #fff; } .kontakt .kont-radek span { color: var(--zl); }
 .form-box { background: #fff; color: var(--ink); }
 .paticka { background: #0e1d38; color: #c9d1de; }
+
+/* 8. 11. 2026: logo z administrace, realizace (fotky) a ceník – sekce se ukážou, až je klient v administraci vyplní */
+.logo.ma-logo::before { display: none; }
+.logo img { height: 40px; width: auto; }
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.galerie figure { margin: 0; background: #f7f8f9; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--zl); }
+.galerie img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.galerie figcaption { padding: .75rem 1rem; font-size: .95rem; color: var(--muted); border-top: 1.5px solid var(--ink); }
+.cenik-po-revizi { background: var(--bg); }
+.realizace + .cenik { background: #e1e4e7; border-block: 1px solid var(--line); }
+.cenik-sez li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; padding: 1.05rem 0; border-bottom: 1px solid #bfc5ca; font-family: var(--disp); font-size: 1.2rem; font-weight: 500; }
+.cenik-sez li:first-child { border-top: 1px solid #bfc5ca; }
+.cenik-sez small { display: block; font-family: var(--txt); font-size: .92rem; font-weight: 400; color: var(--muted); margin-top: .15rem; }
+.cenik-sez .c-c { flex: none; font-weight: 700; text-align: right; background: linear-gradient(transparent 62%, var(--zl) 62% 92%, transparent 92%); }
+.cenik-pozn { margin-top: 1rem; font-size: .95rem; color: var(--muted); }
+@media (max-width: 54rem) { .galerie { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+@media (max-width: 34rem) { .galerie { grid-template-columns: 1fr; } .cenik-sez li { font-size: 1.08rem; } }

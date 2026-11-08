@@ -2,11 +2,16 @@
 """Build: _data/*.json + src/*.html (Jinja2) + img/ + static/ -> dist/
 
   python3 build.py            # sestaví dist/
-  python3 build.py --serve    # + lokální server na http://localhost:8765/<base>
+  python3 build.py --serve    # + lokální server na http://localhost:8765/
 
 Co dělá sám: WebP + srcset 640/1280/1920, lazy u všech fotek kromě první na stránce, ?v=<hash obsahu> u CSS/JS,
 noindex a robots.txt podle site.navrh, JSON-LD LocalBusiness ze site.json, og:image 1200x630, sitemap.xml, 404.html,
 .nojekyll (+ CNAME u ostrého webu s doménou). Design si nedědí: styl a šablony píšeš ty.
+
+Breu (8. 11. 2026): cesty jsou RELATIVNÍ (index "css/…", 404 absolutně ze site.url), takže stejný build funguje
+na webhunter-navrhy.github.io/breu-elektro/ i na zdenekelektro.cz/ – přepnutí domény nic nerozbije.
+Administrace /admin/ (webhunter-admin, id breu-elektro) zapisuje _data/*.json a img/uploads/…, build pak spouští
+GitHub Action (.github/workflows/deploy.yml); version.json nese GITHUB_SHA, podle něj admin pozná zveřejnění.
 """
 import datetime
 import hashlib
@@ -55,6 +60,8 @@ class Obrazky:
         self.pocet = 0
 
     def _zpracuj(self, nazev):
+        if nazev.startswith("img/"):   # fotky z administrace mají cestu img/uploads/…
+            nazev = nazev[4:]
         if nazev in self.info:
             return self.info[nazev]
         zdroj = os.path.join(IMG, nazev)
@@ -148,15 +155,13 @@ def jsonld(site):
 def main():
     data = nacti_data()
     site = data["site"]
-    base = site.get("base", "/")
-    if not base.startswith("/") or not base.endswith("/"):
-        raise BuildError("site.base musí začínat a končit lomítkem (např. /slug/ nebo /)")
     if not site["url"].endswith("/"):
         site["url"] += "/"
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
-    obr = Obrazky(base)
+    obr = Obrazky("")
+    cur = {"prefix": ""}   # relativní předpona k rootu webu pro právě renderovanou stránku
 
     # statické soubory + hash obsahu pro cache busting
     shutil.copytree(STATIC, DIST, dirs_exist_ok=True)
@@ -168,7 +173,7 @@ def main():
             raise BuildError(f"asset {p} neexistuje (static/{p})")
         if p not in hashe:
             hashe[p] = hash_souboru(cil)
-        return f"{base}{p}?v={hashe[p]}"
+        return f"{cur['prefix']}{p}?v={hashe[p]}"
 
     og = obr.og(site["og_image"]) if site.get("og_image") else None
     if not og:
@@ -177,10 +182,10 @@ def main():
 
     def url(cesta):
         cesta = cesta.strip("/")
-        return base + (cesta + "/" if cesta else "")
+        return (cur["prefix"] or "./") + (cesta + "/" if cesta else "")
 
     env = Environment(loader=FileSystemLoader(SRC), autoescape=select_autoescape(["html"]), undefined=StrictUndefined)
-    env.globals.update(site=site, data=data, base=base, asset=asset, url=url, img=obr.img, img_url=obr.img_url,
+    env.globals.update(site=site, data=data, asset=asset, url=url, img=obr.img, img_url=obr.img_url,
                        og_url=og_url, jsonld=jsonld(site), titulek="", popis="", cesta="", noindex=False)
     stranky = []
     for f in sorted(os.listdir(SRC)):
@@ -188,8 +193,11 @@ def main():
             continue
         jmeno = f[:-5]
         obr.reset()
+        # 404.html servíruje GitHub na libovolné hloubce → absolutně ze site.url; ostatní relativně podle hloubky
+        cur["prefix"] = site["url"] if jmeno == "404" else ("" if jmeno == "index" else "../")
+        obr.base = cur["prefix"]
         tpl = env.get_template(f)
-        kod = tpl.render()
+        kod = tpl.render(prefix=cur["prefix"], base=cur["prefix"], stranka=jmeno)
         if jmeno == "404":
             vystup = os.path.join(DIST, "404.html")
         elif jmeno == "index":
@@ -202,13 +210,33 @@ def main():
         with open(vystup, "w", encoding="utf-8") as fh:
             fh.write(kod)
 
+    # fotky nahrané v administraci: originál (WebP) i do dist kvůli náhledům v adminu + seznam pro „Vybrat z webu“
+    upl = os.path.join(IMG, "uploads")
+    nahrane = []
+    if os.path.isdir(upl):
+        shutil.copytree(upl, os.path.join(DIST, "img", "uploads"), dirs_exist_ok=True)
+        for kor, _, soubory in os.walk(upl):
+            for s_ in sorted(soubory):
+                if s_.lower().endswith(RASTER):
+                    nahrane.append(os.path.relpath(os.path.join(kor, s_), ROOT).replace(os.sep, "/"))
+
+    # administrace (cache busting jako na webu)
+    adm = os.path.join(ROOT, "admin")
+    if os.path.isdir(adm):
+        shutil.copytree(adm, os.path.join(DIST, "admin"))
+        p = os.path.join(DIST, "admin", "index.html")
+        s_ = open(p, encoding="utf-8").read()
+        s_ = s_.replace("__V_ACSS__", hash_souboru(os.path.join(adm, "admin.css"))).replace("__V_AJS__", hash_souboru(os.path.join(adm, "admin.js")))
+        open(p, "w", encoding="utf-8").write(s_)
+        json.dump(sorted(nahrane, reverse=True), open(os.path.join(DIST, "admin", "images.json"), "w"), ensure_ascii=False)
+
     # robots, sitemap, CNAME
     navrh = bool(site.get("navrh"))
     with open(os.path.join(DIST, "robots.txt"), "w") as fh:
         if navrh:
             fh.write("User-agent: *\nDisallow: /\n")
         else:
-            fh.write(f"User-agent: *\nAllow: /\n\nSitemap: {site['url']}sitemap.xml\n")
+            fh.write(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {site['url']}sitemap.xml\n")
     dnes = datetime.date.today().isoformat()
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -218,6 +246,9 @@ def main():
     open(os.path.join(DIST, ".nojekyll"), "w").close()
     if site.get("domena") and not navrh:
         open(os.path.join(DIST, "CNAME"), "w").write(site["domena"] + "\n")
+    # pro administraci: který commit je nasazený
+    json.dump({"sha": os.environ.get("GITHUB_SHA", "local"), "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")},
+              open(os.path.join(DIST, "version.json"), "w"))
 
     print(f"OK: {len(stranky)} stránek, {len(obr.info)} obrázků -> dist/ ({'NÁVRH, noindex' if navrh else 'OSTRÝ WEB, indexovatelný'})")
 
@@ -230,6 +261,6 @@ if __name__ == "__main__":
     if "--serve" in sys.argv:
         import functools, http.server, socketserver
         os.chdir(DIST)
-        print("http://localhost:8765" + json.load(open(os.path.join(DATA, "site.json")))["base"] + "  (Ctrl+C = konec; base řeš prefixem)")
+        print("http://localhost:8765/  (Ctrl+C = konec; cesty jsou relativní)")
         socketserver.TCPServer.allow_reuse_address = True
         socketserver.TCPServer(("", 8765), http.server.SimpleHTTPRequestHandler).serve_forever()

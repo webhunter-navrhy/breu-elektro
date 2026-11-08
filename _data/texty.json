@@ -1,0 +1,52 @@
+{
+ "seo": {
+  "title": "Elektro, zabezpečení a kamery Modlany – Zdeněk Breu",
+  "description": ""
+ },
+ "hero": {
+  "stitek": "Elektrikář · revizní technik · Modlany",
+  "h1_1": "Elektřina, která je v pořádku.",
+  "h1_2": "A dům, který hlídá sám sebe.",
+  "uvod": "Jsem Zdeněk Breu. Dělám domovní elektroinstalace, revize a hlavně zabezpečovací a kamerové systémy. Od zásuvky po poplachový systém jeden člověk, který ví, co kde vede.",
+  "tlacitko": "Napsat poptávku",
+  "tlacitko2": "Co dělám"
+ },
+ "pruh": {
+  "text": "Pracuji se zabezpečovacími a kamerovými systémy",
+  "znacky": [
+   "Jablotron",
+   "Ajax",
+   "Elnika plus"
+  ]
+ },
+ "zony": [
+  {
+   "nadpis": "Vstup",
+   "text": "Dveřní kontakty a čidla hlídají to, co se děje, než se někdo dostane dovnitř."
+  },
+  {
+   "nadpis": "Okolí domu",
+   "text": "Kamery tam, kde dávají smysl, s kabeláží vedenou čistě."
+  },
+  {
+   "nadpis": "Uvnitř",
+   "text": "Pohybová čidla a ovládání systému, které zvládne každý z domácnosti."
+  }
+ ],
+ "protokol": {
+  "nadpis": "Revizní zpráva",
+  "radky": [
+   "Rozvaděč",
+   "Jištění a proudové chrániče",
+   "Zásuvkové a světelné okruhy"
+  ],
+  "stav": "zkontrolováno",
+  "zaver": "srozumitelně, v textu"
+ },
+ "kontakt": {
+  "stitek": "Kontakt",
+  "nadpis": "Jeden člověk od kabelu po poplach",
+  "text": "Elektroinstalace, zabezpečení a revize sedí na jednom vedení. Když to dělá jedna ruka, neřešíte, kdo odpovídá za rozvaděč a kdo za alarm. Napište pár vět a ozvu se vám.",
+  "tlacitko": "Napsat e-mail"
+ }
+}

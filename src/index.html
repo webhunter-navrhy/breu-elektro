@@ -1,14 +1,16 @@
 {% extends "_base.html" %}
-{% set titulek = 'Elektro, zabezpečení a kamery Modlany – Zdeněk Breu' %}
+{% set T = data.texty %}
+{% set titulek = T.seo.title %}
+{% set popis = T.seo.description %}
 {% set cesta = '' %}
 {% block obsah %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="stitek">Elektrikář · revizní technik · Modlany</p>
-      <h1>Elektřina, která je v pořádku.<br><span class="zluta">A dům, který hlídá sám sebe.</span></h1>
-      <p class="uvod">Jsem Zdeněk Breu. Dělám domovní elektroinstalace, revize a hlavně zabezpečovací a kamerové systémy. Od zásuvky po poplachový systém jeden člověk, který ví, co kde vede.</p>
-      <p class="hero-tl"><a class="tl" href="#kontakt">Napsat poptávku</a><a class="tl tl-tich" href="#zabezpeceni">Co dělám</a></p>
+      <p class="stitek">{{ T.hero.stitek }}</p>
+      <h1>{{ T.hero.h1_1 }}{% if T.hero.h1_2 %}<br><span class="zluta">{{ T.hero.h1_2 }}</span>{% endif %}</h1>
+      <p class="uvod">{{ T.hero.uvod }}</p>
+      <p class="hero-tl"><a class="tl" href="#kontakt">{{ T.hero.tlacitko }}</a><a class="tl tl-tich" href="#zabezpeceni">{{ T.hero.tlacitko2 }}</a></p>
     </div>
     <figure class="plan" aria-label="Schematický půdorys domu se zabezpečením">
       <svg viewBox="0 0 520 440" role="img" aria-labelledby="plan-t">
@@ -50,7 +52,7 @@
     </figure>
   </div>
   <div class="znacky-pruh"><div class="wrap">
-    <p>Pracuji se zabezpečovacími a kamerovými systémy <strong>Jablotron</strong>, <strong>Ajax</strong> a <strong>Elnika plus</strong>.</p>
+    {% set zn = T.pruh.znacky|select|list %}<p>{{ T.pruh.text }}{% for z in zn %}{% if loop.first %} {% elif loop.last %} a {% else %}, {% endif %}<strong>{{ z }}</strong>{% endfor %}.</p>
   </div></div>
 </section>
 
@@ -66,9 +68,8 @@
     </ul>
   </div>
   <div class="wrap zony">
-    <div><h3>Vstup</h3><p>Dveřní kontakty a čidla hlídají to, co se děje, než se někdo dostane dovnitř.</p></div>
-    <div><h3>Okolí domu</h3><p>Kamery tam, kde dávají smysl, s kabeláží vedenou čistě.</p></div>
-    <div><h3>Uvnitř</h3><p>Pohybová čidla a ovládání systému, které zvládne každý z domácnosti.</p></div>
+    {% for z in T.zony %}<div><h3>{{ z.nadpis }}</h3><p>{{ z.text }}</p></div>
+    {% endfor %}
   </div>
 </section>
 
@@ -96,24 +97,58 @@
       <p class="perex">{{ data.sluzby[2].popis }}</p>
     </div>
     <div class="protokol" aria-hidden="true">
-      <p class="pr-h">Revizní zpráva</p>
-      <p><span>Rozvaděč</span><b>zkontrolováno</b></p>
-      <p><span>Jištění a proudové chrániče</span><b>zkontrolováno</b></p>
-      <p><span>Zásuvkové a světelné okruhy</span><b>zkontrolováno</b></p>
-      <p class="pr-p"><span>Závěr</span><b>srozumitelně, v textu</b></p>
+      <p class="pr-h">{{ T.protokol.nadpis }}</p>
+      {% for r in T.protokol.radky %}<p><span>{{ r }}</span><b>{{ T.protokol.stav }}</b></p>
+      {% endfor %}<p class="pr-p"><span>Závěr</span><b>{{ T.protokol.zaver }}</b></p>
     </div>
   </div>
 </section>
 
+{% set RZ = data.realizace %}{% set fotky = RZ.fotky|selectattr('src')|list %}
+{% if fotky %}
+<section class="sekce realizace" id="realizace">
+  <div class="wrap">
+    <div class="el-hlava">
+      <p class="stitek">{{ RZ.stitek }}</p>
+      <h2>{{ RZ.nadpis }}</h2>
+      {% if RZ.text %}<p class="perex">{{ RZ.text }}</p>{% endif %}
+    </div>
+    <ul role="list" class="galerie">
+      {% for f in fotky %}<li><figure>{{ img(f.src, f.alt or '', sizes='(max-width: 54rem) 100vw, 33vw') }}{% if f.alt %}<figcaption>{{ f.alt }}</figcaption>{% endif %}</figure></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% set CN = data.cenik %}{% set polozky = CN.polozky|selectattr('nazev')|list %}
+{% if polozky %}
+<section class="sekce cenik{% if not fotky %} cenik-po-revizi{% endif %}" id="cenik">
+  <div class="wrap dva">
+    <div>
+      <p class="stitek">{{ CN.stitek }}</p>
+      <h2>{{ CN.nadpis }}</h2>
+      {% if CN.text %}<p class="perex">{{ CN.text }}</p>{% endif %}
+    </div>
+    <div>
+      <ul role="list" class="cenik-sez">
+        {% for p in polozky %}<li><span class="c-n">{{ p.nazev }}{% if p.pozn %}<small>{{ p.pozn }}</small>{% endif %}</span><b class="c-c">{{ p.cena }}</b></li>
+        {% endfor %}
+      </ul>
+      {% if CN.poznamka %}<p class="cenik-pozn">{{ CN.poznamka }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="sekce kontakt" id="kontakt">
   <div class="wrap dva">
     <div>
-      <p class="stitek zl">Kontakt</p>
-      <h2>Jeden člověk od kabelu po poplach</h2>
-      <p class="perex">Elektroinstalace, zabezpečení a revize sedí na jednom vedení. Když to dělá jedna ruka, neřešíte, kdo odpovídá za rozvaděč a kdo za alarm. Napište pár vět a ozvu se vám.</p>
+      <p class="stitek zl">{{ T.kontakt.stitek }}</p>
+      <h2>{{ T.kontakt.nadpis }}</h2>
+      <p class="perex">{{ T.kontakt.text }}</p>
       <p class="kont-radek"><span>Zdeněk Breu</span>{{ site.kontakt.adresa.ulice }}, {{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</p>
       {% if site.kontakt.telefon %}<p class="kont-radek"><span>Telefon</span><a href="tel:{{ site.kontakt.telefon|replace(' ', '') }}">{{ site.kontakt.telefon }}</a></p>{% endif %}
-      <p class="kont-radek"><a class="tl tl-zl" href="mailto:{{ site.kontakt.email }}">Napsat e-mail</a></p>
+      <p class="kont-radek"><a class="tl tl-zl" href="mailto:{{ site.kontakt.email }}">{{ T.kontakt.tlacitko }}</a></p>
     </div>
     <div class="form-box">{% include "_formular.html" %}</div>
   </div>
