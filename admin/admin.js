@@ -151,6 +151,10 @@ async function saveAll() {
   const bar = h('div.progress-line'); document.body.append(bar);
   try {
     const keys2 = dirtyKeys();
+    if (keys2.includes('site')) {   // technická pole (doména, formulář) nastavujeme my – vzít aktuální z repozitáře
+      const cur = JSON.parse(await readFile(FILES.site));
+      ['slug', 'url', 'domena', 'navrh', 'formular', 'nav', 'lang', 'typ', 'og_image', 'theme_color'].forEach((k) => { if (k in cur) S.D.site[k] = cur[k]; });
+    }
     const files = keys2.map((k) => ({ path: FILES[k], content: JSON.stringify(S.D[k], null, 1) + '\n' }));
     const used = JSON.stringify(S.D);
     const imgs = Object.keys(S.pending).filter((p) => used.includes(p));
