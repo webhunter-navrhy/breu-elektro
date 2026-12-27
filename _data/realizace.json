@@ -1,6 +1,55 @@
 {
- "stitek": "Realizace",
- "nadpis": "Ukázky z mé práce",
- "text": "",
- "fotky": []
+  "stitek": "Realizace",
+  "nadpis": "Ukázky z mé práce",
+  "text": "",
+  "fotky": [
+    {
+      "src": "img/uploads/2026-12/rozvadec.webp",
+      "alt": "Bytový rozvaděč s jističi a chrániči"
+    },
+    {
+      "src": "img/uploads/2026-12/dobijeci-stanice.webp",
+      "alt": "Dobíjecí stanice pro elektromobily"
+    },
+    {
+      "src": "img/uploads/2026-12/fotovoltaika.webp",
+      "alt": "Fotovoltaické panely u domu"
+    },
+    {
+      "src": "img/uploads/2026-12/stridac-jablotron.webp",
+      "alt": "Solární střídač Jablotron"
+    },
+    {
+      "src": "img/uploads/2026-12/nabijecka-garaz.webp",
+      "alt": "Nabíječka v garáži"
+    },
+    {
+      "src": "img/uploads/2026-12/zapojeni-stanice.webp",
+      "alt": "Zapojení dobíjecí stanice"
+    },
+    {
+      "src": "img/uploads/2026-12/nabijecka-fasada.webp",
+      "alt": "Nabíječka na fasádě domu"
+    },
+    {
+      "src": "img/uploads/2026-12/svitidla.webp",
+      "alt": "Montáž stropních svítidel"
+    },
+    {
+      "src": "img/uploads/2026-12/zasuvky-dilna.webp",
+      "alt": "Zásuvky 230 V a 400 V v dílně"
+    },
+    {
+      "src": "img/uploads/2026-12/rozvody-mistnost.webp",
+      "alt": "Nové rozvody v bytě"
+    },
+    {
+      "src": "img/uploads/2026-12/rozvody-zdivo.webp",
+      "alt": "Kabely v drážkách před zaomítnutím"
+    },
+    {
+      "src": "img/uploads/2026-12/chranicky.webp",
+      "alt": "Chráničky ve zdivu"
+    }
+  ]
 }
